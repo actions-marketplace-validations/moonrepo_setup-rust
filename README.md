@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # ...
-      - uses: moonrepo/setup-rust@v1
+      - uses: titon/setup-rust@v1
       - run: cargo test
 ```
 
@@ -25,7 +25,8 @@ optional.
 - `cache-base` - Base branch/ref to save a warmup cache on. Other branches/refs will restore from
   this base.
 - `cache-target` - Name of the target profile to cache. Defaults to `debug`.
-- `cache-extra-identifier` - Additional identifier to include in cache key for matrix jobs or custom cache separation.
+- `cache-extra-identifier` - Additional identifier to include in cache key for matrix jobs or custom
+  cache separation.
 - `channel` - Toolchain specification/channel to explicitly install.
 - `components` - Comma-separated list of additional components to install.
 - `inherit-toolchain` - Inherit all toolchain settings from the `rust-toolchain.toml` file. Defaults
@@ -56,7 +57,7 @@ The toolchain/channel can also be explicitly configured with the `channel` input
 highest precedence.
 
 ```yaml
-- uses: moonrepo/setup-rust@v1
+- uses: titon/setup-rust@v1
   with:
     channel: '1.65.0'
 ```
@@ -68,7 +69,7 @@ with the `profile`, `components`, and `targets` inputs respectively. When not de
 defaults to `minimal`.
 
 ```yaml
-- uses: moonrepo/setup-rust@v1
+- uses: titon/setup-rust@v1
   with:
     profile: complete
 ```
@@ -76,7 +77,7 @@ defaults to `minimal`.
 When using components, the input requires a comma separated list of component names.
 
 ```yaml
-- uses: moonrepo/setup-rust@v1
+- uses: titon/setup-rust@v1
   with:
     components: clippy
 - run: cargo clippy --workspace
@@ -85,7 +86,7 @@ When using components, the input requires a comma separated list of component na
 When using targets, the input requires a comma separated list of target triples.
 
 ```yaml
-- uses: moonrepo/setup-rust@v1
+- uses: titon/setup-rust@v1
   with:
     targets: 'x86_64-pc-windows-msvc,x86_64-pc-windows-gnu'
 ```
@@ -97,7 +98,7 @@ installing Cargo binaries through the `bins` input, which requires a comma-separ
 names.
 
 ```yaml
-- uses: moonrepo/setup-rust@v1
+- uses: titon/setup-rust@v1
   with:
     bins: cargo-nextest, cargo-insta@1.28.0
   env:
@@ -114,13 +115,14 @@ CI times. To disable caching, set the `cache` input to `false`. Furthermore, the
 be changed with the `cache-target` input, which defaults to `debug`.
 
 ```yaml
-- uses: moonrepo/setup-rust@v1
+- uses: titon/setup-rust@v1
   with:
     cache: false
     cache-target: release
 ```
 
-For matrix jobs where the cache key would otherwise be identical, you can use `cache-extra-identifier` to ensure unique cache keys:
+For matrix jobs where the cache key would otherwise be identical, you can use
+`cache-extra-identifier` to ensure unique cache keys:
 
 ```yaml
 strategy:
@@ -128,7 +130,7 @@ strategy:
     os: [ubuntu-latest, windows-latest, macos-latest]
     rust: [stable, beta]
 steps:
-  - uses: moonrepo/setup-rust@v1
+  - uses: titon/setup-rust@v1
     with:
       cache-extra-identifier: ${{ matrix.os }}-${{ matrix.rust }}
 ```
@@ -163,7 +165,7 @@ This can be enabled with the `cache-base` input, which requires a branch/ref nam
 supports regex.
 
 ```yaml
-- uses: moonrepo/setup-rust@v1
+- uses: titon/setup-rust@v1
   with:
     cache-base: master
     # With regex
@@ -212,10 +214,15 @@ Here are the key differences between the two:
 
 ### `taiki-e/install-action`
 
-Their action is versatile for installing a wide range of development tools, including Rust binaries, primarily from GitHub Releases. While our action focuses on a comprehensive Rust environment setup (toolchain, caching, and binaries), their action is specialized in tool installation.
+Their action is versatile for installing a wide range of development tools, including Rust binaries,
+primarily from GitHub Releases. While our action focuses on a comprehensive Rust environment setup
+(toolchain, caching, and binaries), their action is specialized in tool installation.
 
 Here are some key differences:
 
-- Our action is an all-in-one solution for Rust CI (toolchain, caching, binaries via `bins` input); theirs focuses on general tool installation and does not handle Rust toolchain setup or caching.
-- Both actions install Rust binaries: ours uses `cargo-binstall` directly for the `bins` input, while theirs uses `cargo-binstall` as a fallback for tools not in its manifests.
-- Theirs offers fine-grained version control for a wide array of tools; our action supports versioning for binaries installed via the `bins` input (e.g., `cargo-insta@1.28.0`).
+- Our action is an all-in-one solution for Rust CI (toolchain, caching, binaries via `bins` input);
+  theirs focuses on general tool installation and does not handle Rust toolchain setup or caching.
+- Both actions install Rust binaries: ours uses `cargo-binstall` directly for the `bins` input,
+  while theirs uses `cargo-binstall` as a fallback for tools not in its manifests.
+- Theirs offers fine-grained version control for a wide array of tools; our action supports
+  versioning for binaries installed via the `bins` input (e.g., `cargo-insta@1.28.0`).
