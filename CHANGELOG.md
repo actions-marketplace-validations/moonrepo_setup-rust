@@ -1,3 +1,7 @@
+# 1.3.1
+
+- Changes for the moonrepo -> Titon rebrand.
+
 # 1.3.0
 
 - Added a `cache-extra-identifier` input.
